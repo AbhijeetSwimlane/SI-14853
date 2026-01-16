@@ -6,9 +6,11 @@ const  backgroundColorOnHover = '#1483FF';
 
 
 const data = [
+  {"stage": "Assignment", "playbookButton": "", requiredFields: []},
   {"stage": "Triage", "playbookButton": "", requiredFields: []},
   {"stage": "Response", "playbookButton": "", requiredFields: []},
-  {"stage": "Response", "playbookButton": "", requiredFields: []},
+  {"stage": "Escalated", "playbookButton": "", requiredFields: []},
+  {"stage": "With Customer", "playbookButton": "", requiredFields: []},
 ]
 
 
@@ -56,12 +58,17 @@ export default class extends SwimlaneElement {
     `];
   }
 
+
+
+
   render() {
-    return html`
+    const filteredButtons = data.filter(item => item.stage == this.record.stage.value)
+    
+    return filteredButtons.length > 0 ? html`
       <div class="container">
         <div class="action-button">Save</div>
       </div>
       <!--<pre>${JSON.stringify(this.record, undefined, 2)}</pre> -->
-    `;
+    `: ``;
   }
 }
